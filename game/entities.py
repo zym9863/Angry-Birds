@@ -45,7 +45,7 @@ class Target:
     spec: TargetSpec
     body: pymunk.Body
     shape: pymunk.Circle
-    health: float = 110.0
+    health: float = 78.0
     alive: bool = True
 
 
@@ -133,4 +133,3 @@ def build_level(space: pymunk.Space, level: LevelSpec) -> LevelObjects:
     blocks = [create_block(space, block_spec) for block_spec in level.blocks]
     targets = [create_target(space, target_spec) for target_spec in level.targets]
     return LevelObjects(ground=ground, blocks=blocks, targets=targets)
-

@@ -85,12 +85,12 @@ class SkySlingersGame:
         if self.level_time < 1.15:
             return
         impulse = arbiter.total_impulse.length
-        if impulse < 160:
+        if impulse < 95:
             return
         for shape in arbiter.shapes:
             target = self._target_for_shape(shape)
             if target and target.alive:
-                target.health -= (impulse - 150) * 0.058
+                target.health -= (impulse - 85) * 0.09
                 if target.health <= 0:
                     if target not in self.pending_remove_targets:
                         self.pending_remove_targets.append(target)
@@ -212,6 +212,7 @@ class SkySlingersGame:
         self.level_time += dt
         for _ in range(PHYSICS_STEPS):
             self.space.step(dt / PHYSICS_STEPS)
+        self._damage_unstable_targets(dt)
         self._remove_destroyed()
         self._update_particles(dt)
         self._remove_offscreen_birds()
@@ -243,6 +244,17 @@ class SkySlingersGame:
                 self._safe_remove(block.body, block.shape)
                 self.objects.blocks.remove(block)
         self.pending_remove_blocks.clear()
+
+    def _damage_unstable_targets(self, dt: float) -> None:
+        if self.level_time < 1.2:
+            return
+        for target in self.objects.targets:
+            if not target.alive:
+                continue
+            if target.body.velocity.length > 230 or abs(target.body.angular_velocity) > 4.2:
+                target.health -= 55 * dt
+                if target.health <= 0 and target not in self.pending_remove_targets:
+                    self.pending_remove_targets.append(target)
 
     def _safe_remove(self, *items: object) -> None:
         for item in items:
@@ -321,6 +333,7 @@ class SkySlingersGame:
         self._draw_slingshot(back=True)
         if self.state == "dragging":
             self._draw_trajectory()
+        if self.state in {"ready", "dragging"}:
             self._draw_sling_bands(self.drag_position)
         self._draw_blocks()
         self._draw_targets()
@@ -344,8 +357,8 @@ class SkySlingersGame:
             pygame.draw.line(self.screen, (84, 55, 41), (anchor.x - 14, anchor.y + 92), (anchor.x - 9, anchor.y - 18), 17)
             pygame.draw.line(self.screen, (84, 55, 41), (anchor.x + 17, anchor.y + 92), (anchor.x + 10, anchor.y - 26), 17)
         else:
-            pygame.draw.line(self.screen, (113, 71, 43), (anchor.x, anchor.y + 112), (anchor.x, anchor.y - 10), 19)
-            pygame.draw.circle(self.screen, (143, 89, 45), anchor, 18)
+            pygame.draw.line(self.screen, (113, 71, 43), (anchor.x, anchor.y + 112), (anchor.x, anchor.y + 34), 19)
+            pygame.draw.circle(self.screen, (143, 89, 45), (anchor.x, anchor.y + 34), 18)
 
     def _draw_sling_bands(self, bird_position: Vec2d) -> None:
         anchor = Vec2d(*SLING_ANCHOR)
