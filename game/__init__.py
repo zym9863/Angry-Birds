@@ -1,0 +1,2 @@
+"""Sky Slingers game package."""
+

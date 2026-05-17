@@ -1,0 +1,20 @@
+from __future__ import annotations
+
+WIDTH = 1280
+HEIGHT = 720
+FPS = 60
+
+GROUND_Y = 622
+SLING_ANCHOR = (185, 504)
+MAX_PULL_DISTANCE = 118
+LAUNCH_POWER = 9.5
+
+PHYSICS_STEPS = 2
+GRAVITY = (0, 960)
+WORLD_DAMPING = 0.998
+
+BIRD_RADIUS = 22
+TARGET_RADIUS = 23
+
+BACKGROUND_PATH = "assets/backgrounds/sunny_range.png"
+

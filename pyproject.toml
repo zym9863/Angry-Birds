@@ -1,0 +1,14 @@
+[project]
+name = "sky-slingers"
+version = "0.1.0"
+description = "An original desktop slingshot physics game built with pygame and pymunk."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pygame>=2.6.1",
+    "pymunk>=6.11.1",
+]
+
+[tool.uv]
+package = false
+
